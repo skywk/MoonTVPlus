@@ -21,8 +21,10 @@ function argument(name, fallback) {
   return args[index + 1];
 }
 
-const port = Number(argument('--port', process.env.MANGA_MOCK_PORT || '4568'));
-const host = argument('--host', process.env.MANGA_MOCK_HOST || '127.0.0.1');
+const port = Number(
+  argument('--port', process.env.PORT || process.env.MANGA_MOCK_PORT || '4568')
+);
+const host = argument('--host', process.env.MANGA_MOCK_HOST || '0.0.0.0');
 const authMode = process.env.MANGA_MOCK_AUTH_MODE || 'none';
 const username = process.env.MANGA_MOCK_USERNAME || 'demo';
 const password = process.env.MANGA_MOCK_PASSWORD || 'demo';
